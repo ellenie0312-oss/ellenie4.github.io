@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Specialist 김민지 | 성장을 깨우는 에너제틱 AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@100;300;400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #0F172A;
+            --navy-light: #1E293B;
+            --orange: #F97316;
+            --orange-soft: #FFEDD5;
+            --forest-green: #065F46;
+            --bg-soft: #FDFDFD;
+        }
+
+        body {
+            font-family: 'Pretendard', sans-serif;
+            background-color: var(--bg-soft);
+            color: var(--navy);
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        /* 고급스러운 스크롤바 */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: var(--navy); border-radius: 10px; }
+
+        .text-navy { color: var(--navy); }
+        .text-orange { color: var(--orange); }
+        .bg-navy { background-color: var(--navy); }
+        .bg-orange { background-color: var(--orange); }
+
+        /* 세련된 슬로건 타이포그래피 */
+        .main-slogan {
+            word-break: keep-all;
+            line-height: 1.1;
+            letter-spacing: -0.04em;
+        }
+
+        /* 프로필 이미지 박스: 전신 사진용 9:16 비율 적용 */
+        .profile-frame {
+            position: relative;
+            width: 100%;
+            max-width: 340px; 
+            aspect-ratio: 9 / 16; 
+            border: 8px solid var(--orange);
+            border-radius: 2.5rem; 
+            overflow: hidden;
+            box-shadow: 0 30px 60px -12px rgba(15, 23, 42, 0.3);
+            background-color: white;
+        }
+
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; 
+            object-position: center top; 
+            transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .profile-frame:hover .profile-img {
+            transform: scale(1.03);
+        }
+
+        /* 섹션 애니메이션 */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 글래스모피즘 카드 */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        /* 커리큘럼 카드 호버 */
+        .curriculum-item {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .curriculum-item:hover {
+            background-color: var(--navy);
+            color: white !important;
+            transform: scale(1.02);
+        }
+        .curriculum-item:hover .card-icon {
+            background-color: var(--orange);
+            color: white;
+        }
+
+        /* 숲 텍스처 오버레이 */
+        .forest-texture {
+            background-image: url('https://www.transparenttextures.com/patterns/leaf.png');
+            opacity: 0.03;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Nav -->
+    <nav class="fixed w-full z-[100] transition-all duration-300" id="navbar">
+        <div class="max-w-7 sm:max-w-6xl mx-auto px-6 py-5 flex justify-between items-center">
+            <a href="#" class="text-xl font-black tracking-tighter flex items-center gap-2 group">
+                <div class="w-10 h-10 bg-navy text-white rounded-full flex items-center justify-center group-hover:bg-orange transition-colors">M</div>
+                <span class="hidden sm:inline font-bold">KIM MIN JI</span>
+            </a>
+            <div class="flex items-center gap-8">
+                <div class="hidden md:flex gap-8 text-sm font-bold uppercase tracking-widest text-navy/60">
+                    <a href="#about" class="hover:text-orange transition">Identity</a>
+                    <a href="#curriculum" class="hover:text-orange transition">Curriculum</a>
+                    <a href="#contact" class="hover:text-orange transition">Contact</a>
+                </div>
+                <a href="#contact" class="bg-orange text-white px-6 py-2.5 rounded-full text-sm font-bold hover:shadow-lg transition">Get in Touch</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="relative min-h-screen flex items-center pt-24 pb-12 overflow-hidden">
+        <div class="absolute inset-0 forest-texture"></div>
+        <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-12 gap-12 items-center relative z-10">
+            <div class="md:col-span-7">
+                <div class="flex items-center gap-3 mb-8 reveal">
+                    <div class="w-12 h-[1px] bg-orange"></div>
+                    <span class="text-orange font-bold tracking-widest text-xs uppercase">Generative AI Specialist</span>
+                </div>
+                <h1 class="main-slogan text-6xl lg:text-[5.5rem] font-black text-navy mb-10 reveal" style="transition-delay: 0.2s;">
+                    마음을 잇는 <span class="text-orange italic">눈맞춤</span>,<br>
+                    성장을 깨우는 <span class="underline decoration-orange decoration-8 underline-offset-8">에너지</span>
+                </h1>
+                <p class="text-xl text-slate-500 mb-12 leading-relaxed max-w-xl reveal" style="transition-delay: 0.4s;">
+                    차가운 디지털 세계에 사람의 온기를 불어넣습니다. <br>
+                    아침 숲의 싱그러움으로 복잡한 기술을 정화하여 전달하는 <br class="hidden lg:block">디지털 휴머니스트, 김민지입니다.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 reveal" style="transition-delay: 0.6s;">
+                    <a href="#curriculum" class="group flex items-center justify-center gap-3 bg-navy text-white px-10 py-5 rounded-2xl font-bold hover:bg-orange transition-all">
+                        강의 커리큘럼 탐색
+                        <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="md:col-span-5 flex justify-center md:justify-end reveal" style="transition-delay: 0.4s;">
+                <div class="profile-frame">
+                    <!-- me.png 파일로 수정되었습니다 -->
+                    <img src="me.png" alt="김민지 강사 전신 프로필" class="profile-img" onerror="this.src='https://via.placeholder.com/600x1066/0F172A/FFFFFF?text=Kim+Min+Ji'">
+                </div>
+            </div>
+        </div>
+        <!-- Decorative Elements -->
+        <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-orange/5 rounded-full blur-3xl"></div>
+    </section>
+
+    <!-- Philosophy -->
+    <section id="about" class="py-32 bg-navy text-white relative">
+        <div class="max-w-6xl mx-auto px-6 relative z-10">
+            <div class="grid md:grid-cols-2 gap-20 items-center">
+                <div class="reveal">
+                    <h3 class="text-orange font-bold mb-4 uppercase tracking-widest">Our Philosophy</h3>
+                    <h2 class="text-4xl md:text-5xl font-black mb-8 leading-tight">지식보다 깊은<br>교감을 가르칩니다</h2>
+                    <p class="text-slate-400 text-lg leading-relaxed mb-8">
+                        단순히 '툴' 사용법을 넘어서, 그것이 수강생의 삶에 어떤 변화를 줄 수 있는지 함께 고민합니다. 강의용 노트북은 도구일 뿐, 핵심은 수강생과 맞추는 '눈'에 있습니다.
+                    </p>
+                    <div class="flex gap-10">
+                        <div>
+                            <div class="text-4xl font-black text-orange mb-2">500+</div>
+                            <div class="text-sm text-slate-500 uppercase font-bold tracking-tighter">Students Taught</div>
+                        </div>
+                        <div>
+                            <div class="text-4xl font-black text-orange mb-2">1.2k</div>
+                            <div class="text-sm text-slate-500 uppercase font-bold tracking-tighter">Lecture Hours</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-6 reveal" style="transition-delay: 0.2s;">
+                    <div class="aspect-square glass-card rounded-3xl p-8 flex flex-col justify-between hover:bg-white/10 transition">
+                        <i class="fa-solid fa-tree text-3xl text-orange"></i>
+                        <span class="font-bold text-lg">아침 숲의 정화</span>
+                    </div>
+                    <div class="aspect-square glass-card rounded-3xl p-8 flex flex-col justify-between mt-12 hover:bg-white/10 transition">
+                        <i class="fa-solid fa-laptop text-3xl text-orange"></i>
+                        <span class="font-bold text-lg">전문적인 통찰</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Curriculum -->
+    <section id="curriculum" class="py-32 bg-white">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-20 gap-8 reveal">
+                <div class="max-w-2xl">
+                    <h2 class="text-5xl font-black text-navy mb-6">Expertise &<br>Curriculum</h2>
+                    <p class="text-slate-500 text-lg">대상에 맞춰 최적화된 에너지를 전달합니다. 차가운 AI 기술이 당신의 따뜻한 무기가 되는 순간을 경험하세요.</p>
+                </div>
+                <div class="hidden md:block">
+                    <div class="flex -space-x-4">
+                        <div class="w-16 h-16 rounded-full bg-orange flex items-center justify-center text-white font-bold border-4 border-white">AI</div>
+                        <div class="w-16 h-16 rounded-full bg-navy flex items-center justify-center text-white font-bold border-4 border-white">Edu</div>
+                        <div class="w-16 h-16 rounded-full bg-slate-200 flex items-center justify-center text-navy font-bold border-4 border-white">Art</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 reveal">
+                <div class="curriculum-item group p-10 rounded-[2.5rem] bg-slate-50 border border-slate-100 flex flex-col justify-between h-[320px]">
+                    <div>
+                        <div class="card-icon w-14 h-14 bg-white rounded-2xl flex items-center justify-center text-2xl text-navy shadow-sm mb-6 transition-colors">
+                            <i class="fa-solid fa-seedling"></i>
+                        </div>
+                        <h4 class="text-2xl font-black mb-3 italic">눈맞춤 AI 기초</h4>
+                        <p class="opacity-70 leading-relaxed">디지털이 낯선 입문자를 위한 산책 같은 강의. 기술의 문턱을 낮춰드립니다.</p>
+                    </div>
+                    <span class="text-xs font-black uppercase tracking-widest opacity-40">Intro Course</span>
+                </div>
+                <div class="curriculum-item group p-10 rounded-[2.5rem] bg-slate-50 border border-slate-100 flex flex-col justify-between h-[320px]">
+                    <div>
+                        <div class="card-icon w-14 h-14 bg-white rounded-2xl flex items-center justify-center text-2xl text-navy shadow-sm mb-6 transition-colors">
+                            <i class="fa-solid fa-bolt-lightning"></i>
+                        </div>
+                        <h4 class="text-2xl font-black mb-3 italic">에너제틱 프롬프트</h4>
+                        <p class="opacity-70 leading-relaxed">업무의 속도를 바꾸는 압도적 기술력. 네이비의 확신으로 결과를 만듭니다.</p>
+                    </div>
+                    <span class="text-xs font-black uppercase tracking-widest opacity-40">Advanced Workshop</span>
+                </div>
+                <div class="curriculum-item group p-10 rounded-[2.5rem] bg-slate-50 border border-slate-100 flex flex-col justify-between h-[320px]">
+                    <div>
+                        <div class="card-icon w-14 h-14 bg-white rounded-2xl flex items-center justify-center text-2xl text-navy shadow-sm mb-6 transition-colors">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        </div>
+                        <h4 class="text-2xl font-black mb-3 italic">오렌지빛 콘텐츠</h4>
+                        <p class="opacity-70 leading-relaxed">나만의 감성을 디지털로 시각화합니다. Canva와 Vrew를 활용한 고효율 제작법.</p>
+                    </div>
+                    <span class="text-xs font-black uppercase tracking-widest opacity-40">Creative Master</span>
+                </div>
+                <div class="curriculum-item group p-10 rounded-[2.5rem] bg-slate-50 border border-slate-100 flex flex-col justify-between h-[320px]">
+                    <div>
+                        <div class="card-icon w-14 h-14 bg-white rounded-2xl flex items-center justify-center text-2xl text-navy shadow-sm mb-6 transition-colors">
+                            <i class="fa-solid fa-microchip"></i>
+                        </div>
+                        <h4 class="text-2xl font-black mb-3 italic">숲속의 미래 랩</h4>
+                        <p class="opacity-70 leading-relaxed">학생과 교육자를 위한 미래 역량 캠프. 질문의 힘으로 문제를 해결합니다.</p>
+                    </div>
+                    <span class="text-xs font-black uppercase tracking-widest opacity-40">Future Education</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-32 bg-white relative">
+        <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-start reveal">
+            <div>
+                <h2 class="text-5xl font-black text-navy mb-10 leading-tight">새로운 성장의<br><span class="text-orange">에너지</span>를 예약하세요</h2>
+                <div class="space-y-8">
+                    <div class="flex items-start gap-6">
+                        <div class="text-orange text-2xl mt-1"><i class="fa-solid fa-envelope"></i></div>
+                        <div>
+                            <h5 class="font-black uppercase tracking-widest text-xs text-slate-400 mb-1">Email Me</h5>
+                            <a href="mailto:ellenie0312@gmail.com" class="text-xl font-bold hover:text-orange transition underline decoration-orange decoration-2 underline-offset-4">ellenie0312@gmail.com</a>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-6">
+                        <div class="text-orange text-2xl mt-1"><i class="fa-solid fa-phone"></i></div>
+                        <div>
+                            <h5 class="font-black uppercase tracking-widest text-xs text-slate-400 mb-1">Call Me</h5>
+                            <p class="text-xl font-bold">010-1234-5678</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex gap-6 mt-16">
+                    <a href="#" class="w-14 h-14 rounded-full border border-slate-200 flex items-center justify-center text-xl hover:bg-orange hover:text-white hover:border-orange transition-all"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="w-14 h-14 rounded-full border border-slate-200 flex items-center justify-center text-xl hover:bg-orange hover:text-white hover:border-orange transition-all"><i class="fa-solid fa-blog"></i></a>
+                    <a href="#" class="w-14 h-14 rounded-full border border-slate-200 flex items-center justify-center text-xl hover:bg-orange hover:text-white hover:border-orange transition-all"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+            <div class="bg-navy rounded-[3rem] p-12 text-white shadow-2xl relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-orange/20 rounded-full blur-3xl"></div>
+                <form id="contactForm" class="relative z-10 space-y-6">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="space-y-2">
+                            <label class="text-xs font-black uppercase tracking-widest text-slate-400">Name</label>
+                            <input type="text" placeholder="성함" class="w-full bg-white/10 border-none rounded-xl px-5 py-4 focus:ring-2 focus:ring-orange outline-none placeholder:text-white/20">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-xs font-black uppercase tracking-widest text-slate-400">Phone</label>
+                            <input type="text" placeholder="연락처" class="w-full bg-white/10 border-none rounded-xl px-5 py-4 focus:ring-2 focus:ring-orange outline-none placeholder:text-white/20">
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-xs font-black uppercase tracking-widest text-slate-400">Message</label>
+                        <textarea placeholder="강의 문의 및 협업 내용을 남겨주세요." class="w-full bg-white/10 border-none rounded-xl px-5 py-4 h-40 focus:ring-2 focus:ring-orange outline-none placeholder:text-white/20"></textarea>
+                    </div>
+                    <button type="button" onclick="sendMessage()" class="w-full bg-orange text-white py-5 rounded-2xl font-black text-lg hover:shadow-[0_0_30px_rgba(249,115,22,0.4)] transition-all">
+                        메시지 보내기
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-20 text-center border-t border-slate-100 bg-white">
+        <div class="mb-8 font-black tracking-widest text-navy">KIM MIN JI</div>
+        <p class="text-slate-400 text-sm">© 2025 AI Specialist KIM MIN JI. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        window.addEventListener("load", reveal);
+
+        window.addEventListener('scroll', function() {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('bg-white/80', 'backdrop-blur-md', 'shadow-sm', 'py-3');
+                nav.classList.remove('py-5');
+            } else {
+                nav.classList.remove('bg-white/80', 'backdrop-blur-md', 'shadow-sm', 'py-3');
+                nav.classList.add('py-5');
+            }
+        });
+
+        function sendMessage() {
+            const btn = event.target;
+            const originalText = btn.innerText;
+            btn.innerText = '전송 중...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                const messageBox = document.createElement('div');
+                messageBox.style.cssText = `
+                    position: fixed; top: 40px; left: 50%; transform: translateX(-50%);
+                    background: #F97316; color: white; padding: 1.2rem 3rem; 
+                    border-radius: 100px; font-weight: 900; z-index: 1000;
+                    box-shadow: 0 20px 40px rgba(249,115,22,0.3);
+                    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+                    opacity: 0; transform: translate(-50%, -20px);
+                `;
+                messageBox.innerText = '성공적으로 전송되었습니다! 곧 연락드릴게요.';
+                document.body.appendChild(messageBox);
+                
+                setTimeout(() => {
+                    messageBox.style.opacity = '1';
+                    messageBox.style.transform = 'translate(-50%, 0)';
+                }, 10);
+
+                setTimeout(() => {
+                    messageBox.style.opacity = '0';
+                    messageBox.style.transform = 'translate(-50%, -20px)';
+                    setTimeout(() => messageBox.remove(), 500);
+                    btn.innerText = originalText;
+                    btn.disabled = false;
+                }, 3000);
+                
+                document.getElementById('contactForm').reset();
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
